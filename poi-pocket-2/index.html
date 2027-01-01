@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>POI Pocket</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b3219">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://*.tile.opentopomap.org; connect-src 'self' https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="map">
+<header>
+  <h1>POI Pocket</h1>
+  <button id="sync" type="button"><span id="syncText">Collega Drive</span></button>
+  <button id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div id="menu" hidden>
+  <button type="button" data-act="import">Importa KML, GPX, CSV…</button>
+  <h2 id="menuCount"></h2>
+  <button type="button" data-act="gpx">Esporta GPX (punti)</button>
+  <button type="button" data-act="route">Esporta GPX (rotta in ordine di nome)</button>
+  <button type="button" data-act="kml">Esporta KML</button>
+  <button type="button" data-act="csv">Esporta CSV</button>
+  <button type="button" data-act="bulkTag">Aggiungi o togli un tag…</button>
+  <button type="button" data-act="bulkDel" class="danger">Elimina…</button>
+  <h2>App</h2>
+  <button type="button" data-act="backup">Salva copia completa (JSON)</button>
+  <button type="button" data-act="settings">Impostazioni di Google Drive…</button>
+</div>
+
+<main>
+  <section id="side" aria-label="Elenco dei POI">
+    <div class="find">
+      <input id="q" type="search" placeholder="Cerca nome, nota o tag" aria-label="Cerca" autocomplete="off">
+      <div class="row">
+        <button id="tagsBtn" type="button" aria-expanded="false" aria-controls="tags">Tag</button>
+        <select id="sort" aria-label="Ordina">
+          <option value="name">Per nome</option>
+          <option value="recent">Più recenti</option>
+          <option value="near">Più vicini</option>
+        </select>
+      </div>
+      <div id="active" class="chips"></div>
+      <div id="tags" hidden>
+        <label class="mode"><input id="any" type="checkbox"> Basta uno dei tag scelti</label>
+        <div id="tagList" class="chips"></div>
+      </div>
+    </div>
+    <p id="count" role="status"></p>
+    <ul id="list"></ul>
+  </section>
+  <section id="mapWrap" aria-label="Mappa">
+    <div id="map"></div>
+    <div class="float">
+      <button id="fit" type="button">Inquadra tutti</button>
+      <button id="locate" type="button">Dove sono</button>
+      <button id="add" type="button" class="primary">Nuovo POI</button>
+    </div>
+  </section>
+  <aside id="sheet" hidden aria-label="Dettaglio"></aside>
+</main>
+
+<div id="local" hidden><p>Hai aperto il file direttamente: elenco, tag e importazione funzionano, ma Drive no. Per usare tutto avvia <b>avvia-linux.sh</b> o <b>avvia-windows.bat</b>. Lì l’archivio è separato: importa i POI dopo averlo avviato.</p><button type="button">Ho capito</button></div>
+
+<nav aria-label="Vista">
+  <button type="button" data-view="map">Mappa</button>
+  <button type="button" data-view="list">Elenco</button>
+</nav>
+
+<input id="file" type="file" multiple hidden>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Annulla</button></div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="store.js"></script>
+<script src="drive.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
